@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Countdown Timer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at bottom right, #000428, #004e92);
+    }
+
+    .timer-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 0 25px rgba(0,255,180,0.3);
+    }
+
+    h2 {
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+      margin-bottom: 20px;
+    }
+
+    .inputs {
+      margin-bottom: 20px;
+    }
+
+    .inputs input {
+      width: 70px;
+      padding: 12px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      border: none;
+      margin: 5px;
+      text-align: center;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      box-shadow: inset 0 0 10px rgba(0,255,180,0.3);
+    }
+
+    .timer-display {
+      font-size: 2.5em;
+      font-weight: bold;
+      margin: 25px 0;
+      color: #fff;
+      text-shadow: 0 0 20px #00ffcc;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1em;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: white;
+      transition: 0.2s;
+      box-shadow: 0 4px 15px rgba(255,50,150,0.5);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #ff0099;
+    }
+  </style>
+</head>
+<body>
+  <div class="timer-card">
+    <h2>⏳ Neon Countdown</h2>
+    <div class="inputs">
+      <input type="number" id="hours" placeholder="HH" min="0">
+      <input type="number" id="minutes" placeholder="MM" min="0" max="59">
+      <input type="number" id="seconds" placeholder="SS" min="0" max="59">
+    </div>
+    <div class="timer-display" id="timer-display">00:00:00</div>
+    <button class="btn" onclick="startCountdown()">Start</button>
+  </div>
+
+  <script>
+    let countdownInterval;
+
+    function startCountdown() {
+      clearInterval(countdownInterval);
+      let h = parseInt(document.getElementById("hours").value) || 0;
+      let m = parseInt(document.getElementById("minutes").value) || 0;
+      let s = parseInt(document.getElementById("seconds").value) || 0;
+      let totalSeconds = h * 3600 + m * 60 + s;
+
+      function updateTimer() {
+        if (totalSeconds <= 0) {
+          clearInterval(countdownInterval);
+          document.getElementById("timer-display").innerText = "⏰ Time’s up!";
+          return;
+        }
+        totalSeconds--;
+        let hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+        let mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        let secs = String(totalSeconds % 60).padStart(2, "0");
+        document.getElementById("timer-display").innerText = `${hrs}:${mins}:${secs}`;
+      }
+      updateTimer();
+      countdownInterval = setInterval(updateTimer, 1000);
+    }
+  </script>
+</body>
+</html>
